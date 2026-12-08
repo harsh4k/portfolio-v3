@@ -19,6 +19,10 @@ import { callMe, profile } from "../data/profile";
     <a href={callMe} class="site-foot__call">
       {profile.phone.display}
     </a>
+    <span aria-hidden="true">·</span>
+    <a href={profile.studio.url} class="site-foot__call" target="_blank" rel="noopener">
+      Founder, {profile.studio.name}
+    </a>
   </p>
   <!--
     HARSHIT CHAUHAN in Audiowide with the shutter-glyph animations
