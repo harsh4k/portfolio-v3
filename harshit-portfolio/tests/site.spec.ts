@@ -282,6 +282,11 @@ test.describe("search and AI visibility", () => {
     // Longer descriptions are cut off in search results.
     expect(description?.length).toBeLessThanOrEqual(155);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", SITE);
+    // Google Search Console re-checks this tag; the site loses verification without it.
+    await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute(
+      "content",
+      "F0_-HaaHMiQeMn1oyORX8Ckp0qHSR77wJWL0d0c9_h4",
+    );
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });
 
