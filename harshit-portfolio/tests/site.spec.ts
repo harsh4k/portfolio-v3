@@ -995,10 +995,16 @@ test.describe("project pages", () => {
     await expect(page.locator('a[href="https://github.com/harsh4k/attendov1"]')).toHaveCount(1);
   });
 
-  test("a project without a write-up shows no empty case-study blocks", async ({ page }) => {
-    await page.goto("/work/coffee-digital/");
-    await expect(page.locator(".meta, .story")).toHaveCount(0);
-    await expect(page.locator(".eyebrow")).toContainText("Project");
+  test("no project page shows an empty case-study block", async ({ page }) => {
+    for (const project of projects) {
+      await page.goto(`/work/${project.id}/`);
+      await expect(page.locator(".eyebrow")).toContainText(/Project|Case study/);
+      // Blocks render only for the fields a project sets, and never without text.
+      const empty = await page
+        .locator(".meta dd, .story p")
+        .evaluateAll((els) => els.filter((el) => !el.textContent?.trim()).length);
+      expect(empty, project.id).toBe(0);
+    }
   });
 
   test("project pages are in the sitemap", async ({ request }) => {
