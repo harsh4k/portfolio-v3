@@ -45,6 +45,7 @@ export function structuredData(site: URL, projects: Project[]) {
         telephone: profile.phone.tel,
         address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
         alumniOf: { "@type": "CollegeOrUniversity", name: profile.school },
+        worksFor: { "@type": "Organization", name: profile.studio.name, url: profile.studio.url },
         knowsAbout: profile.stack,
         sameAs: profile.socials.map((social) => social.url),
       },
