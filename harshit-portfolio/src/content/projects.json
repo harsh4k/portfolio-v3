@@ -22,7 +22,7 @@
     "code": "nxtc",
     "url": "https://nexcart-v1.vercel.app/",
     "image": "/images/nexcart.webp",
-    "summary": "E-commerce storefront for audio gear",
+    "summary": "E-commerce storefront for audio, wearables and home tech",
     "role": "Designed and built it",
     "stack": [
       "React",
@@ -38,14 +38,14 @@
     "code": "synp",
     "url": "https://synapical-com.pages.dev/",
     "image": "/images/synapical.webp",
-    "summary": "Studio site for a Delhi software studio",
+    "summary": "Delhi software studio for web platforms, backend, applied AI and cloud",
     "role": "Software Developer Intern",
     "stack": [
       "Next.js",
       "TypeScript",
       "Tailwind CSS"
     ],
-    "problem": "Synapical is a small software studio in Delhi working across web, mobile, AI and cloud. Its site has to show that range and turn visitors into new projects.",
+    "problem": "Synapical is a Delhi-based software studio building enterprise web platforms, backend infrastructure, applied AI and legacy modernization, with 50+ projects shipped across web, mobile, AI and cloud. Its client work runs in a live production codebase with real deadlines.",
     "outcome": "I ship client-facing Next.js, TypeScript and Tailwind CSS work inside the studio's live production codebase, following the team's conventions on real client projects."
   },
   {
@@ -74,25 +74,25 @@
     "title": "Coffee Digital",
     "code": "coff",
     "url": "https://coffeedigital.vercel.app/",
-    "summary": "Website for a full-service digital agency",
-    "role": "Web developer: build and deploy",
+    "summary": "Website design and front-end build for a digital agency",
+    "role": "Designer and front-end developer",
     "stack": [
       "Next.js",
       "three.js",
       "Tailwind CSS"
     ],
-    "problem": "Coffee Digital is a digital partner covering marketing, branding, websites, apps, video and print, for clients such as Colors TV, Domino's Pizza India, Lenovo and Sun Pharma. Its site has to show that range and turn visitors into enquiries.",
-    "outcome": "A Next.js site with three.js scenes, a selected-work index with its own page for each client project, and service, about and contact pages.",
+    "problem": "Coffee Digital, a digital agency, brought me in to design and build its new website. The client stepped away partway through, after the design was finished and about half the site was built, so this is a design piece rather than a launched client site, and much of the copy is still placeholder.",
+    "outcome": "A finished visual design carried into a working Next.js build: three.js scenes, a selected-work index with a page per project, and service, about and contact pages. It's here for the design and front-end work.",
     "image": "/images/coffee-digital.webp"
   },
   {
     "id": "coffee-rebuild",
     "order": 6,
-    "title": "Coffee Rebuild",
+    "title": "Coffee Digital",
     "code": "rebld",
     "url": "https://threedwebs.vercel.app/",
-    "summary": "Motion-led rebuild of the Coffee Digital site",
-    "role": "Web developer: design and build",
+    "summary": "Second design direction for the Coffee Digital site, built around 3D and motion",
+    "role": "Designer and front-end developer",
     "stack": [
       "Next.js",
       "three.js",
@@ -100,7 +100,7 @@
       "react-spring",
       "Lenis"
     ],
-    "problem": "A second take on the Coffee Digital site, built around scroll-driven motion and a WebGL hero, with one hard rule: no claim about the agency that its own material doesn't back up.",
+    "problem": "An alternative design for the same agency website, exploring scroll-driven motion and a WebGL hero instead of a classic agency layout. Like the first version, it's a design piece, not a launched client site.",
     "outcome": "A Next.js 16 build where the page background warms as you scroll, a three.js scene built from the logo's bean shape, and typed, Zod-validated content instead of a CMS.",
     "repo": "https://github.com/harsh4k/3dwebs",
     "image": "/images/coffee-rebuild.webp"
