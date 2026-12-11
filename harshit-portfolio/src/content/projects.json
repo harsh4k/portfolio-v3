@@ -22,7 +22,7 @@
     "code": "nxtc",
     "url": "https://nexcart-v1.vercel.app/",
     "image": "/images/nexcart.webp",
-    "summary": "E-commerce storefront for audio gear",
+    "summary": "E-commerce storefront for audio, wearables and home tech",
     "role": "Designed and built it",
     "stack": [
       "React",
@@ -38,14 +38,14 @@
     "code": "synp",
     "url": "https://synapical-com.pages.dev/",
     "image": "/images/synapical.webp",
-    "summary": "Studio site for a Delhi software studio",
+    "summary": "Delhi software studio for web platforms, backend, applied AI and cloud",
     "role": "Software Developer Intern",
     "stack": [
       "Next.js",
       "TypeScript",
       "Tailwind CSS"
     ],
-    "problem": "Synapical is a small software studio in Delhi working across web, mobile, AI and cloud. Its site has to show that range and turn visitors into new projects.",
+    "problem": "Synapical is a Delhi-based software studio building enterprise web platforms, backend infrastructure, applied AI and legacy modernization, with 50+ projects shipped across web, mobile, AI and cloud. Its client work runs in a live production codebase with real deadlines.",
     "outcome": "I ship client-facing Next.js, TypeScript and Tailwind CSS work inside the studio's live production codebase, following the team's conventions on real client projects."
   },
   {
@@ -74,14 +74,35 @@
     "title": "Coffee Digital",
     "code": "coff",
     "url": "https://coffeedigital.vercel.app/",
+    "summary": "Website design and front-end build for a digital agency",
+    "role": "Designer and front-end developer",
+    "stack": [
+      "Next.js",
+      "three.js",
+      "Tailwind CSS"
+    ],
+    "problem": "Coffee Digital, a digital agency, brought me in to design and build its new website. The client stepped away partway through, after the design was finished and about half the site was built, so this is a design piece rather than a launched client site, and much of the copy is still placeholder.",
+    "outcome": "A finished visual design carried into a working Next.js build: three.js scenes, a selected-work index with a page per project, and service, about and contact pages. It's here for the design and front-end work.",
     "image": "/images/coffee-digital.webp"
   },
   {
     "id": "coffee-rebuild",
     "order": 6,
-    "title": "Coffee Rebuild",
+    "title": "Coffee Digital",
     "code": "rebld",
     "url": "https://threedwebs.vercel.app/",
+    "summary": "Second design direction for the Coffee Digital site, built around 3D and motion",
+    "role": "Designer and front-end developer",
+    "stack": [
+      "Next.js",
+      "three.js",
+      "Tailwind CSS",
+      "react-spring",
+      "Lenis"
+    ],
+    "problem": "An alternative design for the same agency website, exploring scroll-driven motion and a WebGL hero instead of a classic agency layout. Like the first version, it's a design piece, not a launched client site.",
+    "outcome": "A Next.js 16 build where the page background warms as you scroll, a three.js scene built from the logo's bean shape, and typed, Zod-validated content instead of a CMS.",
+    "repo": "https://github.com/harsh4k/3dwebs",
     "image": "/images/coffee-rebuild.webp"
   },
   {
@@ -90,6 +111,20 @@
     "title": "Osynk",
     "code": "osnk",
     "url": "https://osynk.vercel.app/",
+    "summary": "Browser rhythm and reflex game in a 3D starfield",
+    "role": "Solo developer: design, build and deploy",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "Zustand",
+      "Web Audio API",
+      "Vite"
+    ],
+    "problem": "A rhythm game that runs in the browser with nothing to install and no audio files: circles land on the beat, and hitting them as the ring closes decides the score, the combo and how much health you keep.",
+    "outcome": "Four modes, from Easy at 90 BPM to Insane with a circle every 0.4 s, plus a no-fail Practice mode. The soundtrack and effects are generated live with the Web Audio API. Game rules sit outside the 3D components, so Vitest covers them without WebGL. Ships as a static site on Vercel.",
+    "repo": "https://github.com/harsh4k/osynk",
     "image": "/images/Osynk.webp"
   },
   {
@@ -98,6 +133,15 @@
     "title": "Shipd",
     "code": "shpd",
     "url": "https://github.com/harsh4k/shipd",
+    "summary": "Private daily dev and activity report for Windows",
+    "role": "Solo developer",
+    "stack": [
+      "PowerShell",
+      "Git",
+      "GitHub Actions"
+    ],
+    "problem": "A day's work on Windows is scattered: commits across many repos, time split between apps, and system load. Seeing it in one place usually means an account and a tracker that sends data away.",
+    "outcome": "A pure-PowerShell tool with no dependencies and a one-line installer. It snapshots activity every 10 minutes, builds an evening report that adds git commits from every project, and has a live terminal dashboard that can also free standby RAM. Everything stays on the machine. CI lints and tests it on Windows and Ubuntu.",
     "image": "/images/shipd.webp"
   },
   {
