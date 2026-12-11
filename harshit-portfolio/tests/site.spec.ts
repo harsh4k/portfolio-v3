@@ -1051,4 +1051,27 @@ test.describe("GitHub section", () => {
     await expect(section.locator(".skyline__title")).toContainText("contributions in the last year");
     expect(errors).toEqual([]);
   });
+
+  test("each skyline stat fits inside its own cell, even with a four-digit total", async ({ page }) => {
+    await enterSite(page);
+    const section = page.locator("#github");
+    test.skip((await section.count()) === 0, "this build could not reach GitHub");
+    await section.scrollIntoViewIfNeeded();
+    const stats = section.locator(".skyline-stat");
+    test.skip((await stats.count()) === 0, "the stats grid is not shown at this size");
+    // A wide total ("1,482 contributions") used to run into the next column on phones.
+    await stats
+      .first()
+      .locator(".skyline-stat__value")
+      .evaluate((el) => (el.textContent = "88,888"));
+    const overflow = await stats.evaluateAll((cells) =>
+      cells.flatMap((cell) => {
+        const box = cell.getBoundingClientRect();
+        return [...cell.querySelectorAll(".skyline-stat__value, .skyline-stat__unit")]
+          .filter((el) => el.getBoundingClientRect().right > box.right + 1)
+          .map((el) => el.textContent);
+      }),
+    );
+    expect(overflow).toEqual([]);
+  });
 });
