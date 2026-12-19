@@ -20,8 +20,8 @@
     "verify": "npm run lint && npm run format:check && npm run check && npm run build && npm test"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
-    "astro": "^7.4.14",
+    "@astrojs/react": "^7.1.10",
+    "astro": "^7.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0"
