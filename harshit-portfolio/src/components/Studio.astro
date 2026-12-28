@@ -1,8 +1,8 @@
 ---
 /**
  * The Studio section: Archeos Studio, the web studio Harshit runs, as a dark
- * band. Two lines of type run in opposite directions ("built to hold, made to
- * move"), the Archeos mark draws itself in as it scrolls into view, and a
+ * band. The tagline stands big across the top, the Archeos mark draws
+ * itself in as it scrolls into view, and a
  * spinning badge links to archeos.in. The words come from archeos.in through
  * profile.studio. With reduced motion everything stands still.
  */
@@ -10,10 +10,6 @@ import ArcheosMark from "../assets/archeos-mark.svg";
 import { profile } from "../data/profile";
 
 const { studio } = profile;
-const tagline = studio.tagline.join(" ");
-// Each running line repeats its words enough times to fill the widest screens twice over.
-const repeats = [0, 1, 2, 3];
-const star = `<svg class="st__star" viewBox="0 0 49 49" aria-hidden="true"><path d="m24.5 0 3.3 21.2L49 24.5l-21.2 3.3L24.5 49l-3.3-21.2L0 24.5l21.2-3.3L24.5 0z"/></svg>`;
 const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
 ---
 
@@ -22,30 +18,11 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
     Studio
   </h2>
 
-  <div class="st__runs" aria-hidden="true">
-    <div class="st__run st__run--solid">
-      <div class="st__run__track">
-        {repeats.map(() =>
-          studio.tagline.map((line) => (
-            <span class="st__run__item">
-              {line}
-              <Fragment set:html={star} />
-            </span>
-          )),
-        )}
-      </div>
-    </div>
-    <div class="st__run st__run--outline">
-      <div class="st__run__track">
-        {repeats.map(() => (
-          <span class="st__run__item">
-            {studio.name}
-            <Fragment set:html={star} />
-          </span>
-        ))}
-      </div>
-    </div>
-  </div>
+  <p class="st__headline">
+    {studio.tagline.map((line) => (
+      <span class="st__headline__line">{line}</span>
+    ))}
+  </p>
 
   <div class="st__body">
     <div class="st__mark">
@@ -57,7 +34,6 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
         <span>{profile.location}</span>
       </p>
       <p class="st__name">{studio.name}</p>
-      <p class="u-sr-only">{tagline}</p>
       <p class="st__summary">{studio.summary}</p>
     </div>
     <a
@@ -85,8 +61,6 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
 <style is:global>
   .st {
     --st-ease: cubic-bezier(0.23, 1, 0.32, 1);
-    /* clip, not hidden: a scroll container would stop the scroll-linked animations below. */
-    overflow: clip;
     background: var(--color-secondary);
     color: var(--color-primary);
   }
@@ -101,54 +75,22 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
     text-transform: uppercase;
   }
 
-  /* The two running lines. */
-  .st__runs {
+  /* The tagline, big: the first line holds to the left, the second sits to the right. */
+  .st__headline {
     display: grid;
-    padding-top: clamp(1.5rem, 4vw, 3rem);
-  }
-
-  .st__run {
-    overflow: hidden;
-    white-space: nowrap;
-  }
-
-  .st__run__track {
-    display: inline-flex;
-    animation: st-run 38s linear infinite;
-  }
-
-  .st__run--outline .st__run__track {
-    animation-direction: reverse;
-    animation-duration: 30s;
-  }
-
-  .st__run__item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-    padding-right: 0.3em;
+    gap: 0.05em;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) 0;
     font-family: var(--font-family-bigger);
-    font-size: clamp(3.5rem, 11vw, 10rem);
-    line-height: 0.95;
+    font-size: clamp(2.75rem, 10vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
     text-transform: uppercase;
   }
 
-  .st__run--outline .st__run__item {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--color-primary);
-  }
-
-  .st__star {
-    flex: none;
-    width: 0.38em;
-    height: 0.38em;
-    fill: var(--color-primary);
-  }
-
-  @keyframes st-run {
-    to {
-      transform: translateX(-50%);
-    }
+  .st__headline__line:last-child {
+    justify-self: end;
   }
 
   /* Mark, words and badge. */
@@ -202,8 +144,8 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
     margin: 0;
     font-family: var(--font-family-editorial);
     font-size: clamp(2.25rem, 5vw, 4.25rem);
-    font-style: italic;
-    line-height: 1;
+    font-weight: 400;
+    line-height: 1.05;
   }
 
   .st__summary {
@@ -327,15 +269,21 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
       animation: st-draw linear both;
     }
 
-    .st__text {
+    .st__text,
+    .st__headline__line {
       animation: st-fade linear both;
     }
 
     .st .st__mark__svg > g:nth-of-type(1),
     .st .st__mark__svg > g:nth-of-type(2),
     .st .st__mark__svg > g:nth-of-type(3) path,
-    .st .st__text {
+    .st .st__text,
+    .st .st__headline__line {
       animation-timeline: view();
+    }
+
+    .st .st__headline__line {
+      animation-range: entry 0% cover 30%;
     }
 
     .st .st__mark__svg > g:nth-of-type(1) {
