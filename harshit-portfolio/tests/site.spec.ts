@@ -856,7 +856,7 @@ test.describe("studio", () => {
     await enterSite(page);
     const studio = page.locator("section#studio");
     await expect(studio.getByRole("heading", { level: 2 })).toHaveText("Studio");
-    await expect(studio.getByText("Archeos Studio", { exact: true })).toBeVisible();
+    await expect(studio.locator(".st__name")).toHaveText("Archeos Studio");
     const link = studio.getByRole("link", { name: /archeos\.in/ });
     await expect(link).toHaveAttribute("href", "https://archeos.in/");
     await expect(link).toHaveAttribute("rel", /noopener/);
