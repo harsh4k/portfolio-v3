@@ -201,5 +201,48 @@
     ],
     "problem": "AI assistants now answer questions themselves, so a site has to be easy for them to read and cite. Site owners had no way to tell how likely ChatGPT, Gemini, Claude, Perplexity or Copilot were to cite them.",
     "outcome": "A crawler and audit pipeline that returns two scores and a prioritised fix list across five layers: metadata, schema, HTML, crawlability and structured data, plus CLIP and DeepGaze saliency. A Top 17 winner at NamasteDev Hackathon 2026."
+  },
+  {
+    "id": "ugly-heirloom-gothic",
+    "order": 12,
+    "title": "Ugly Heirloom, Gothic",
+    "code": "ughg",
+    "url": "https://ugly-heirloom-gothic.vercel.app/",
+    "image": "/images/ugly-heirloom-gothic.webp",
+    "summary": "Concept / template: a jewellery website told as a story in live 3D",
+    "label": "Concept / template",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Three.js",
+      "GSAP",
+      "Lenis",
+      "Tailwind CSS"
+    ],
+    "problem": "A jewellery website told as a story. A veiled woman drags a stone coffin across a pen-and-ink moor and buries good taste, all in live 3D that moves as you scroll. A template for Ugly Heirloom, a made-up jewellery brand.",
+    "outcome": "A scroll-driven 3D story, a scrapbook with pages that flip, a wall you can spray paint, and a camera ride along a string of beads.",
+    "credit": "Photographs from Smithsonian Open Access, public domain."
+  },
+  {
+    "id": "ugly-heirloom-grunge",
+    "order": 13,
+    "title": "Ugly Heirloom, Grunge",
+    "code": "ughr",
+    "url": "https://ugly-heirloom-grunge.vercel.app/",
+    "image": "/images/ugly-heirloom-grunge.webp",
+    "summary": "Concept / template: the same made-up jewellery brand as clean brutalism",
+    "label": "Concept / template",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "GSAP",
+      "Lenis",
+      "Tailwind CSS"
+    ],
+    "problem": "The same made-up brand as clean brutalism: worn photocopied type, torn paper, rolled ink and one can of red spray. A template for Ugly Heirloom, a made-up jewellery brand.",
+    "outcome": "Heavy printed lettering, photocopy-style photos, scroll animations and a full collections page.",
+    "credit": "Photographs from Smithsonian Open Access, public domain."
   }
 ]

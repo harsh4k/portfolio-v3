@@ -76,8 +76,8 @@ test.describe("page contract", () => {
 
   test("lists all eleven projects, each with a screenshot", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#work a-work")).toHaveCount(11);
-    await expect(page.locator("#work a-work img")).toHaveCount(11);
+    await expect(page.locator("#work a-work")).toHaveCount(13);
+    await expect(page.locator("#work a-work img")).toHaveCount(13);
   });
 
   test("the CSP header never allows inline scripts", () => {
@@ -265,7 +265,7 @@ test.describe("layout and accessibility", () => {
     await page.goto("/");
     await expect(page.locator("h1")).toContainText("Developer");
     await expect(page.locator("#about h2").first()).toHaveText("About");
-    await expect(page.locator("#work a-work")).toHaveCount(11);
+    await expect(page.locator("#work a-work")).toHaveCount(13);
     await expect(page.locator("#contact a[href^='mailto:']")).toContainText("harshitsinhchauhan250@gmail.com");
     await context.close();
   });
@@ -322,7 +322,7 @@ test.describe("search and AI visibility", () => {
     expect(graph.find((node) => node["@type"] === "ProfilePage")).toMatchObject({
       mainEntity: person && { "@id": person["@id"] },
     });
-    expect(graph.filter((node) => node["@type"] === "CreativeWork")).toHaveLength(11);
+    expect(graph.filter((node) => node["@type"] === "CreativeWork")).toHaveLength(13);
   });
 
   test("robots.txt allows crawling and points at the sitemap", async ({ request }) => {
@@ -995,10 +995,20 @@ test.describe("project pages", () => {
     await expect(page.locator('a[href="https://github.com/harsh4k/attendov1"]')).toHaveCount(1);
   });
 
+  test("a concept project is labelled as one, with its idea, highlights and photo credit", async ({ page }) => {
+    await page.goto("/work/ugly-heirloom-gothic/");
+    await expect(page.locator(".eyebrow")).toContainText("Concept / template");
+    await expect(page.locator(".story h2")).toHaveText([/The idea/, /Highlights/]);
+    await expect(page.locator(".shot__credit")).toHaveText("Photographs from Smithsonian Open Access, public domain.");
+    await expect(page.locator('a[href*="github.com/harsh4k"]')).toHaveCount(0);
+    const live = page.locator('a[href="https://ugly-heirloom-gothic.vercel.app/"]');
+    await expect(live).toHaveAttribute("target", "_blank");
+  });
+
   test("no project page shows an empty case-study block", async ({ page }) => {
     for (const project of projects) {
       await page.goto(`/work/${project.id}/`);
-      await expect(page.locator(".eyebrow")).toContainText(/Project|Case study/);
+      await expect(page.locator(".eyebrow")).toContainText(/Project|Case study|Concept \/ template/);
       // Blocks render only for the fields a project sets, and never without text.
       const empty = await page
         .locator(".meta dd, .story p")

@@ -31,6 +31,10 @@ const projects = defineCollection({
     stack: z.array(z.string().trim().min(1).max(30)).max(12).optional(),
     problem: z.string().trim().min(1).max(600).optional(),
     outcome: z.string().trim().min(1).max(600).optional(),
+    /** Shown in place of "Case study" on the project's page, e.g. "Concept / template". Its problem and outcome then read as "The idea" and "Highlights". */
+    label: z.string().trim().min(1).max(30).optional(),
+    /** A credit line under the screenshot, e.g. where the site's photographs come from. */
+    credit: z.string().trim().min(1).max(160).optional(),
     /** Source code, when it lives somewhere other than `url`. */
     repo: httpsUrl.refine((value) => value.startsWith("https://github.com/"), "Repos link to github.com").optional(),
   }),
