@@ -37,31 +37,8 @@ export const profile = {
     url: "https://archeos.in/",
     host: "archeos.in",
     tagline: ["Built to hold.", "Made to move."],
-    motto: "Origin × Motion × Security",
     summary:
       "My web studio in Mumbai. I design and build every website myself, from the first brief to launch: company websites, online stores and web apps.",
-    services: [
-      "Web design",
-      "UI / UX design",
-      "Software development",
-      "App development",
-      "SaaS products",
-      "3D & motion",
-    ],
-    process: [
-      { mark: "Survey", detail: "Your goals, audience & written brief" },
-      { mark: "Draft", detail: "Agree the layout, budget & scope" },
-      { mark: "Build", detail: "Review your working website as we build" },
-      { mark: "Inspect", detail: "Test usability, speed & data protection" },
-    ],
-    /** Projects from src/content/projects.json shown under the studio, with the label archeos.in gives each. */
-    work: [
-      { id: "velsaro", label: "Commerce" },
-      { id: "coffee-digital", label: "Brand website" },
-      { id: "nexcart", label: "Own product" },
-    ],
-    email: "archeos.studios@gmail.com",
-    instagram: { handle: "@archeos.studio", url: "https://www.instagram.com/archeos.studio/" },
   },
 } as const;
 

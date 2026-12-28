@@ -355,9 +355,8 @@ test.describe("search and AI visibility", () => {
 test.describe("personal links", () => {
   test("every Hire me link is a well-formed mailto with an encoded subject", async ({ page }) => {
     await page.goto("/");
-    // The Studio section's "Start a project" writes to the studio's own address instead.
     const hrefs = await page
-      .locator('a[href^="mailto:"]:not(#studio a)')
+      .locator('a[href^="mailto:"]')
       .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(hrefs.length).toBeGreaterThanOrEqual(2);
     for (const href of hrefs) expect(href).toBe("mailto:harshitsinhchauhan250@gmail.com?subject=Hello%20Harshit");
@@ -853,23 +852,16 @@ test.describe("header and keyboard reach", () => {
 });
 
 test.describe("studio", () => {
-  test("introduces Archeos Studio with its site, projects and a way to get in touch", async ({ page }) => {
+  test("introduces Archeos Studio with a link to its site", async ({ page }) => {
     await enterSite(page);
     const studio = page.locator("section#studio");
     await expect(studio.getByRole("heading", { level: 2 })).toHaveText("Studio");
     await expect(studio.getByText("Archeos Studio", { exact: true })).toBeVisible();
-    await expect(studio.getByRole("link", { name: /Visit archeos\.in/ })).toHaveAttribute(
-      "href",
-      "https://archeos.in/",
-    );
-    await expect(studio.getByRole("link", { name: "Start a project" })).toHaveAttribute(
-      "href",
-      /^mailto:archeos\.studios@gmail\.com\?subject=/,
-    );
-    // Each project card opens that project's write-up on this site.
-    const cards = studio.locator(".st__card");
-    await expect(cards).toHaveCount(3);
-    for (const card of await cards.all()) await expect(card).toHaveAttribute("href", /^\/work\/[a-z-]+\/$/);
+    const link = studio.getByRole("link", { name: /archeos\.in/ });
+    await expect(link).toHaveAttribute("href", "https://archeos.in/");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+    // Only the description and the link: no project cards or other links.
+    await expect(studio.getByRole("link")).toHaveCount(1);
     // The footer names the studio at its current address too.
     await expect(page.locator("footer").getByRole("link", { name: /Archeos Studio/ })).toHaveAttribute(
       "href",
