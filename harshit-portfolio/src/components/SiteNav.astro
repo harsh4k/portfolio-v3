@@ -20,6 +20,7 @@ const sections = [
   { id: "about", label: "About" },
   { id: "process", label: "How I work" },
   { id: "work", label: "Work" },
+  { id: "studio", label: "Studio" },
   { id: "toolkit", label: "Toolkit" },
   ...(hasGithubSection ? [{ id: "github", label: "GitHub" }] : []),
   { id: "since", label: "Since 2024" },
@@ -61,6 +62,13 @@ const commands: Command[] = [
   ...(linkedin
     ? [{ label: "LinkedIn", group: "Elsewhere", href: linkedin.url, external: true, keywords: linkedin.handle }]
     : []),
+  {
+    label: profile.studio.name,
+    group: "Elsewhere",
+    href: profile.studio.url,
+    external: true,
+    keywords: `${profile.studio.host} studio agency`,
+  },
 ];
 ---
 

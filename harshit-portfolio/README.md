@@ -44,6 +44,7 @@ tests/                  # Playwright
 - **Add a project:** drop a 1082×636 `.webp` screenshot in `public/images/`, then add an entry to `src/content/projects.json` with the next `order` and a short `code` for its caption. `summary` is optional.
 - **Add a photo:** drop a `.webp` in `public/images/` and add an entry to `src/content/archive.json` with its pixel `width` and `height`.
 - **Change bio, links or highlights:** `src/data/profile.ts`.
+- **Change the Studio section:** `profile.studio` in `src/data/profile.ts`. Its words come from archeos.in; its cards are ids from `projects.json`.
 
 The build fails, rather than shipping a broken page, when a project URL is not `https://`, an image file is missing, two entries share an `order`, or the About text links to a project that no longer exists.
 

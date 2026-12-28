@@ -12,6 +12,7 @@ import GithubSection from "../components/GithubSection.astro";
 import SiteChrome from "../components/SiteChrome.astro";
 import ScrollScene from "../components/ScrollScene.astro";
 import SiteNav from "../components/SiteNav.astro";
+import Studio from "../components/Studio.astro";
 import { profile, toolkit, workSteps } from "../data/profile";
 
 const separatorClass = "style--secondary astro-j7pv25f6 astro-rdpcjfuz";
@@ -27,6 +28,7 @@ const motto = ["Do", "Things", "Your", "Way"];
     <ScrollScene id="process" scene="helix" title="How I work" steps={workSteps} length={4} />
     <Separator class={separatorClass} codes={motto} />
     <Work />
+    <Studio />
     <ScrollScene id="toolkit" scene="rail" title="Toolkit" steps={toolkit} length={4.5} />
     <GithubSection />
     <Separator class={separatorClass} codes={motto} />
