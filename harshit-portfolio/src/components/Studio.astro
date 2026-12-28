@@ -1,16 +1,16 @@
 ---
 /**
- * The Studio section: Archeos Studio, the web studio Harshit runs, as a dark
- * band. The tagline stands big across the top, the Archeos mark draws
- * itself in as it scrolls into view, and a
- * spinning badge links to archeos.in. The words come from archeos.in through
- * profile.studio. With reduced motion everything stands still.
+ * The Studio section: Archeos Studio, the web studio Harshit runs. It uses the
+ * site's own look (red page, dark type, a black title bar and thin ruled
+ * boxes, like the GitHub section): the Archeos mark in one cell, the name and
+ * one paragraph in the other, and a ruled link row to archeos.in. The mark
+ * draws itself in as it scrolls into view. The words come from archeos.in
+ * through profile.studio. With reduced motion everything stands still.
  */
 import ArcheosMark from "../assets/archeos-mark.svg";
 import { profile } from "../data/profile";
 
 const { studio } = profile;
-const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
 ---
 
 <section id="studio" class="st" aria-labelledby="studio-title">
@@ -18,247 +18,207 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
     Studio
   </h2>
 
-  <p class="st__headline">
-    {studio.tagline.map((line) => (
-      <span class="st__headline__line">{line}</span>
-    ))}
-  </p>
-
   <div class="st__body">
-    <div class="st__mark">
-      <ArcheosMark class="st__mark__svg" />
+    <div class="st__card">
+      <div class="st__mark">
+        <ArcheosMark class="st__mark__svg" />
+      </div>
+      <div class="st__text">
+        <p class="st__eyebrow">Founder / {profile.location}</p>
+        <p class="st__name">{studio.name}</p>
+        <p class="st__summary">{studio.summary}</p>
+      </div>
+      <a
+        class="st__link"
+        href={studio.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit ${studio.host} (opens in a new tab)`}
+      >
+        <span>Visit {studio.host}</span>
+        <span class="st__link__tagline">{studio.tagline.join(" ")}</span>
+        <span class="st__link__arrow" aria-hidden="true">
+          ↗
+        </span>
+      </a>
     </div>
-    <div class="st__text">
-      <p class="st__eyebrow">
-        <span>Founder</span>
-        <span>{profile.location}</span>
-      </p>
-      <p class="st__name">{studio.name}</p>
-      <p class="st__summary">{studio.summary}</p>
-    </div>
-    <a
-      class="st__badge"
-      href={studio.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Visit ${studio.host} (opens in a new tab)`}
-    >
-      <svg class="st__badge__ring" viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <path id="st-badge-circle" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"></path>
-        </defs>
-        <text>
-          <textPath href="#st-badge-circle">{badge}</textPath>
-        </text>
-      </svg>
-      <span class="st__badge__arrow" aria-hidden="true">
-        ↗
-      </span>
-    </a>
   </div>
 </section>
 
 <style is:global>
   .st {
     --st-ease: cubic-bezier(0.23, 1, 0.32, 1);
-    background: var(--color-secondary);
-    color: var(--color-primary);
+    --st-rule: 1px solid var(--color-secondary);
+    border-top: var(--st-rule);
+    background: var(--color-primary);
+    color: var(--color-secondary);
   }
 
   .st__bar {
     margin: 0;
     padding: 0 0 2px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+    background: var(--color-secondary);
+    color: var(--color-primary);
     font: 700 12px/24px var(--font-family-fraktion);
     letter-spacing: 0.1em;
     text-align: center;
     text-transform: uppercase;
   }
 
-  /* The tagline, big: the first line holds to the left, the second sits to the right. */
-  .st__headline {
-    display: grid;
-    gap: 0.05em;
-    max-width: 80rem;
-    margin: 0 auto;
-    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) 0;
-    font-family: var(--font-family-bigger);
-    font-size: clamp(2.75rem, 10vw, 9rem);
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .st__headline__line:last-child {
-    justify-self: end;
-  }
-
-  /* Mark, words and badge. */
   .st__body {
-    display: grid;
-    grid-template-areas:
-      "mark badge"
-      "text text";
-    grid-template-columns: auto auto;
-    justify-content: space-between;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: center;
-    max-width: 80rem;
+    max-width: 68rem;
     margin: 0 auto;
-    padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(3rem, 8vw, 6rem);
+    padding: clamp(1.5rem, 5vw, 4rem) 1rem;
+  }
+
+  .st__card {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: var(--st-rule);
+  }
+
+  .st__mark {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-bottom: var(--st-rule);
   }
 
   .st__mark__svg {
     display: block;
-    width: clamp(7rem, 24vw, 19rem);
+    width: min(60%, 15rem);
     height: auto;
-    overflow: visible;
-  }
-
-  .st__mark {
-    grid-area: mark;
   }
 
   .st__text {
-    grid-area: text;
     display: grid;
-    gap: 0.9rem;
     align-content: center;
+    gap: 1rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
   }
 
   .st__eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.6rem;
     margin: 0;
     font: 700 12px/1.4 var(--font-family-fraktion);
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .st__eyebrow span + span::before {
-    content: "/ ";
-  }
-
   .st__name {
     margin: 0;
-    font-family: var(--font-family-editorial);
-    font-size: clamp(2.25rem, 5vw, 4.25rem);
-    font-weight: 400;
-    line-height: 1.05;
+    font-family: var(--font-family-bigger);
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
   }
 
   .st__summary {
-    max-width: 30rem;
+    max-width: 34rem;
     margin: 0;
-    font: 400 15px/1.6 var(--font-family-fraktion);
+    font-family: var(--font-family-editorial);
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.35;
   }
 
-  .st__badge {
-    grid-area: badge;
-    position: relative;
-    display: grid;
-    place-items: center;
-    justify-self: end;
-    width: clamp(8.5rem, 15vw, 12.5rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
+  .st__link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem clamp(1.5rem, 4vw, 3rem);
+    border-top: var(--st-rule);
     color: inherit;
+    font: 700 12px/1.4 var(--font-family-fraktion);
+    letter-spacing: 0.1em;
     text-decoration: none;
-    transition: transform 0.2s var(--st-ease);
-  }
-
-  .st__badge__ring {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: currentColor;
-    font: 700 15.5px var(--font-family-fraktion);
-    letter-spacing: 0.18em;
     text-transform: uppercase;
-    animation: st-spin 14s linear infinite;
+    transition:
+      background-color 200ms var(--st-ease),
+      color 200ms var(--st-ease);
   }
 
-  .st__badge__arrow {
-    display: grid;
-    place-items: center;
-    width: 46%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--color-primary);
-    color: var(--color-secondary);
-    font: 400 clamp(2rem, 3.4vw, 2.75rem) / 1 var(--font-family-fraktion);
-    transition: transform 0.3s var(--st-ease);
+  .st__link__tagline {
+    display: none;
+    margin-left: auto;
+    font-weight: 400;
   }
 
-  .st__badge:active {
-    transform: scale(0.97);
+  .st__link__arrow {
+    margin-left: auto;
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform 200ms var(--st-ease);
   }
 
-  .st__badge:focus-visible .st__badge__arrow {
-    transform: rotate(45deg) scale(1.08);
+  .st__link:focus-visible,
+  .st__link:active {
+    background: var(--color-secondary);
+    color: var(--color-primary);
+  }
+
+  .st__link:focus-visible .st__link__arrow {
+    transform: translate(2px, -2px);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .st__badge:hover .st__badge__arrow {
-      transform: rotate(45deg) scale(1.08);
+    .st__link:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
     }
 
-    .st__badge:hover .st__badge__ring {
-      animation-duration: 5s;
-    }
-  }
-
-  @keyframes st-spin {
-    to {
-      transform: rotate(1turn);
+    .st__link:hover .st__link__arrow {
+      transform: translate(2px, -2px);
     }
   }
 
-  @media (min-width: 56rem) {
-    .st__body {
-      grid-template-areas: "mark text badge";
-      grid-template-columns: auto minmax(0, 1fr) auto;
+  @media (min-width: 48rem) {
+    .st__card {
+      grid-template-columns: minmax(14rem, 1fr) 2fr;
+    }
+
+    .st__mark {
+      border-right: var(--st-rule);
+      border-bottom: 0;
+    }
+
+    .st__mark__svg {
+      width: min(100%, 15rem);
+    }
+
+    .st__link {
+      grid-column: 1 / -1;
+    }
+
+    .st__link__tagline {
+      display: inline;
+    }
+
+    .st__link__arrow {
+      margin-left: 0;
     }
   }
 
-  /* The mark: the column and arch rise into place, the grid draws itself, the cursor clicks. */
-  .st__mark__svg > g:nth-of-type(3) path {
-    stroke-dasharray: 1;
-  }
-
+  /* The mark: its cursor clicks now and then. */
   .st__mark__svg > g:nth-of-type(4) {
     transform-box: fill-box;
-    transform-origin: 20% 10%;
-    animation: st-click 3.2s var(--st-ease) infinite;
+    transform-origin: 20% 15%;
+    animation: st-click 4s var(--st-ease) infinite;
   }
 
   @keyframes st-click {
     0%,
-    62%,
+    80%,
     100% {
-      transform: translate(0, 0) scale(1);
+      transform: scale(1);
     }
 
-    70% {
-      transform: translate(-6%, -6%) scale(1);
-    }
-
-    76% {
-      transform: translate(-6%, -6%) scale(0.86);
-    }
-
-    84% {
-      transform: translate(-6%, -6%) scale(1);
+    86% {
+      transform: scale(0.85);
     }
   }
 
-  /*
-   * The timelines sit in their own rules (prefixed with .st) so the CSS
-   * minifier can't fold them into the animation shorthand, which browsers
-   * would then reject as a whole.
-   */
+  /* As the section scrolls in, the column and arch rise and the grid draws itself. */
   @supports (animation-timeline: view()) {
     .st__mark__svg > g:nth-of-type(1),
     .st__mark__svg > g:nth-of-type(2) {
@@ -266,47 +226,28 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
     }
 
     .st__mark__svg > g:nth-of-type(3) path {
+      stroke-dasharray: 1;
       animation: st-draw linear both;
     }
 
-    .st__text,
-    .st__headline__line {
-      animation: st-fade linear both;
-    }
-
+    /* Kept apart from the shorthand above: the minifier would fold them into it, which browsers reject. */
     .st .st__mark__svg > g:nth-of-type(1),
     .st .st__mark__svg > g:nth-of-type(2),
-    .st .st__mark__svg > g:nth-of-type(3) path,
-    .st .st__text,
-    .st .st__headline__line {
-      animation-timeline: view();
-    }
-
-    .st .st__headline__line {
-      animation-range: entry 0% cover 30%;
-    }
-
-    .st .st__mark__svg > g:nth-of-type(1) {
-      animation-range: entry 10% cover 40%;
-    }
-
-    .st .st__mark__svg > g:nth-of-type(2) {
-      animation-range: entry 25% cover 45%;
-    }
-
     .st .st__mark__svg > g:nth-of-type(3) path {
-      animation-range: entry 20% cover 50%;
-    }
-
-    .st .st__text {
-      animation-range: entry 20% cover 35%;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
     }
   }
 
   @keyframes st-rise {
     from {
       opacity: 0;
-      transform: translateY(40px);
+      transform: translateY(12%);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 
@@ -320,17 +261,15 @@ const badge = `Visit ${studio.host} • Visit ${studio.host} • `;
     }
   }
 
-  @keyframes st-fade {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .st *,
-    .st *::before {
+    .st__mark__svg > g,
+    .st__mark__svg > g path {
       animation: none !important;
+    }
+
+    .st__link,
+    .st__link__arrow {
+      transition: none;
     }
   }
 </style>
