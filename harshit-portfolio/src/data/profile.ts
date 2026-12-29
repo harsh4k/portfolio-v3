@@ -27,19 +27,8 @@ export const profile = {
     },
   ],
   resume: { pdf: "/resume.pdf", docx: "/Harshit_Resume.docx" },
-  /**
-   * The studio Harshit runs: the Studio section, the footer link and the
-   * JSON-LD employer. Every line is taken from archeos.in; keep it in step
-   * with that site rather than writing new claims here.
-   */
-  studio: {
-    name: "Archeos Studio",
-    url: "https://archeos.in/",
-    host: "archeos.in",
-    tagline: ["Built to hold.", "Made to move."],
-    summary:
-      "My web studio in Mumbai. I design and build every website myself, from the first brief to launch: company websites, online stores and web apps.",
-  },
+  /** The studio Harshit runs. Linked from the footer and named in the JSON-LD as the person's employer. */
+  studio: { name: "Archeos Studio", url: "https://archeos.in/" },
 } as const;
 
 /**

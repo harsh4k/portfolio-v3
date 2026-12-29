@@ -842,31 +842,12 @@ test.describe("header and keyboard reach", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/", { waitUntil: "load" });
     await expect(page.locator("main")).toHaveCount(1);
-    for (const id of ["about", "process", "work", "studio", "toolkit", "since", "contact"]) {
+    for (const id of ["about", "process", "work", "toolkit", "since", "contact"]) {
       const section = page.locator(`main section:has(#${id}), main section#${id}`).first();
       await expect(section.locator("h2")).not.toHaveCount(0);
     }
     const results = await new AxeBuilder({ page }).withRules(["landmark-one-main", "region"]).analyze();
     expect(results.violations).toEqual([]);
-  });
-});
-
-test.describe("studio", () => {
-  test("introduces Archeos Studio with a link to its site", async ({ page }) => {
-    await enterSite(page);
-    const studio = page.locator("section#studio");
-    await expect(studio.getByRole("heading", { level: 2 })).toHaveText("Studio");
-    await expect(studio.locator(".st__name")).toHaveText("Archeos Studio");
-    const link = studio.getByRole("link", { name: /archeos\.in/ });
-    await expect(link).toHaveAttribute("href", "https://archeos.in/");
-    await expect(link).toHaveAttribute("rel", /noopener/);
-    // Only the description and the link: no project cards or other links.
-    await expect(studio.getByRole("link")).toHaveCount(1);
-    // The footer names the studio at its current address too.
-    await expect(page.locator("footer").getByRole("link", { name: /Archeos Studio/ })).toHaveAttribute(
-      "href",
-      "https://archeos.in/",
-    );
   });
 });
 
