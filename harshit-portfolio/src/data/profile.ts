@@ -28,7 +28,7 @@ export const profile = {
   ],
   resume: { pdf: "/resume.pdf", docx: "/Harshit_Resume.docx" },
   /** The studio Harshit runs. Linked from the footer and named in the JSON-LD as the person's employer. */
-  studio: { name: "Archeos Studio", url: "https://archeos-5v1.pages.dev/" },
+  studio: { name: "Archeos Studio", url: "https://archeos.in/" },
 } as const;
 
 /**
