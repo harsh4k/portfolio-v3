@@ -35,8 +35,8 @@ const host = new URL(project.url).host.replace(/^www\./, "");
 const onGithub = host === "github.com";
 const number = String(index + 1).padStart(2, "0");
 const story = [
-  { heading: "The problem", text: project.problem },
-  { heading: "The result", text: project.outcome },
+  { heading: project.label ? "The idea" : "The problem", text: project.problem },
+  { heading: project.label ? "Highlights" : "The result", text: project.outcome },
 ].filter((part): part is { heading: string; text: string } => Boolean(part.text));
 const caseStudy = story.length > 0;
 ---
@@ -71,7 +71,7 @@ const caseStudy = story.length > 0;
     <main>
       <header class="intro">
         <p class="eyebrow">
-          {caseStudy ? "Case study" : "Project"} · {number} / {String(total).padStart(2, "0")}
+          {project.label ?? (caseStudy ? "Case study" : "Project")} · {number} / {String(total).padStart(2, "0")}
         </p>
         <h1>{project.title}</h1>
         {project.summary && <p class="summary">{project.summary}</p>}
@@ -120,6 +120,7 @@ const caseStudy = story.length > 0;
           <span class="shot__host">{onGithub ? project.title : host}</span>
         </div>
         <img src={project.image} alt={`${project.title}, home page`} width="1082" height="636" decoding="async" />
+        {project.credit && <figcaption class="shot__credit">{project.credit}</figcaption>}
       </figure>
 
       {story.length > 0 && (
@@ -391,6 +392,13 @@ const caseStudy = story.length > 0;
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  .shot__credit {
+    padding: 0.6rem 0.9rem;
+    color: var(--ground);
+    font: 400 12px/1.4 var(--mono);
+    letter-spacing: 0.04em;
   }
 
   .story {
