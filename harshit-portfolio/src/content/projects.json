@@ -7,13 +7,20 @@
     "url": "https://www.velsaro.in/",
     "image": "/images/velsaro.webp",
     "summary": "E-commerce store for an Indian attar house",
+    "featured": true,
     "role": "Web developer: design, build and deploy",
     "stack": [
       "React",
       "TypeScript"
     ],
     "problem": "A small-batch attar house selling saffron, sandalwood and jasmine fragrances needed a storefront that feels as considered as the product, with room for gifting, offers and the brand's story.",
-    "outcome": "A live store at velsaro.in with shop, gifting, offers, a fragrance guide and an Our Story section, plus search, accounts, a wishlist and a cart. I also handle the domain, hosting and deploys."
+    "outcome": "A live store at velsaro.in with shop, gifting, offers, a fragrance guide and an Our Story section, plus search, accounts, a wishlist and a cart. I also handle the domain, hosting and deploys.",
+    "decisions": [
+      {
+        "need": "Room for gifting, offers and the brand's story, not just a product grid.",
+        "decision": "Gifting, offers, a fragrance guide and an Our Story section sit beside the shop."
+      }
+    ]
   },
   {
     "id": "nexcart",
@@ -23,13 +30,20 @@
     "url": "https://nexcart-v1.vercel.app/",
     "image": "/images/nexcart.webp",
     "summary": "E-commerce storefront for audio, wearables and home tech",
+    "featured": true,
     "role": "Designed and built it",
     "stack": [
       "React",
       "TypeScript"
     ],
     "problem": "A storefront that has to sell one hero product properly, not just list it, while still working as a full shop.",
-    "outcome": "A shop with Shop, Stories and About pages, search, accounts, a wishlist and a cart, led by a featured-product showcase with a spec grid and a pre-order call to action. Deployed on Vercel."
+    "outcome": "A shop with Shop, Stories and About pages, search, accounts, a wishlist and a cart, led by a featured-product showcase with a spec grid and a pre-order call to action. Deployed on Vercel.",
+    "decisions": [
+      {
+        "need": "Sell one hero product properly while still working as a full shop.",
+        "decision": "A featured-product showcase with a spec grid and a pre-order call to action leads the page, with Shop, Stories and About behind it."
+      }
+    ]
   },
   {
     "id": "synapical",
@@ -39,6 +53,7 @@
     "url": "https://synapical-com.pages.dev/",
     "image": "/images/synapical.webp",
     "summary": "Delhi software studio for web platforms, backend, applied AI and cloud",
+    "featured": true,
     "role": "Software Developer Intern",
     "stack": [
       "Next.js",
@@ -56,6 +71,7 @@
     "url": "https://attendov1.vercel.app/",
     "image": "/images/attendo.webp",
     "summary": "College attendance system",
+    "featured": true,
     "role": "Full-stack developer",
     "stack": [
       "React",
@@ -66,7 +82,13 @@
     ],
     "repo": "https://github.com/harsh4k/attendov1",
     "problem": "Students, faculty and admins all work with the same attendance records, but each should only see and change their own part of them.",
-    "outcome": "Three production dashboards for students, faculty and admins, with auth and row-level security keeping each role to its own data. Lectures move through four states, from scheduled to cancelled, with present/absent marking and Zod-validated forms."
+    "outcome": "Three production dashboards for students, faculty and admins, with auth and row-level security keeping each role to its own data. Lectures move through four states, from scheduled to cancelled, with present/absent marking and Zod-validated forms.",
+    "decisions": [
+      {
+        "need": "Students, faculty and admins work with the same attendance records.",
+        "decision": "Auth with row-level security keeps each role to its own part of the data, with a dashboard per role."
+      }
+    ]
   },
   {
     "id": "coffee-digital",
@@ -103,7 +125,13 @@
     "problem": "An alternative design for the same agency website, exploring scroll-driven motion and a WebGL hero instead of a classic agency layout. Like the first version, it's a design piece, not a launched client site.",
     "outcome": "A Next.js 16 build where the page background warms as you scroll, a three.js scene built from the logo's bean shape, and typed, Zod-validated content instead of a CMS.",
     "repo": "https://github.com/harsh4k/3dwebs",
-    "image": "/images/coffee-rebuild.webp"
+    "image": "/images/coffee-rebuild.webp",
+    "decisions": [
+      {
+        "need": "Explore scroll-driven motion and a WebGL hero instead of a classic agency layout.",
+        "decision": "The page background warms as you scroll, and the three.js scene is built from the logo's bean shape."
+      }
+    ]
   },
   {
     "id": "oysnk",
@@ -112,6 +140,7 @@
     "code": "osnk",
     "url": "https://osynk.vercel.app/",
     "summary": "Browser rhythm and reflex game in a 3D starfield",
+    "featured": true,
     "role": "Solo developer: design, build and deploy",
     "stack": [
       "React",
@@ -125,7 +154,17 @@
     "problem": "A rhythm game that runs in the browser with nothing to install and no audio files: circles land on the beat, and hitting them as the ring closes decides the score, the combo and how much health you keep.",
     "outcome": "Four modes, from Easy at 90 BPM to Insane with a circle every 0.4 s, plus a no-fail Practice mode. The soundtrack and effects are generated live with the Web Audio API. Game rules sit outside the 3D components, so Vitest covers them without WebGL. Ships as a static site on Vercel.",
     "repo": "https://github.com/harsh4k/osynk",
-    "image": "/images/Osynk.webp"
+    "image": "/images/Osynk.webp",
+    "decisions": [
+      {
+        "need": "Nothing to install and no audio files.",
+        "decision": "The soundtrack and effects are generated live with the Web Audio API, and the game ships as a static site."
+      },
+      {
+        "need": "The game rules had to be testable without a 3D scene.",
+        "decision": "The rules sit outside the 3D components, so Vitest covers them without WebGL."
+      }
+    ]
   },
   {
     "id": "shipd",
@@ -142,7 +181,17 @@
     ],
     "problem": "A day's work on Windows is scattered: commits across many repos, time split between apps, and system load. Seeing it in one place usually means an account and a tracker that sends data away.",
     "outcome": "A pure-PowerShell tool with no dependencies and a one-line installer. It snapshots activity every 10 minutes, builds an evening report that adds git commits from every project, and has a live terminal dashboard that can also free standby RAM. Everything stays on the machine. CI lints and tests it on Windows and Ubuntu.",
-    "image": "/images/shipd.webp"
+    "image": "/images/shipd.webp",
+    "decisions": [
+      {
+        "need": "No account, and no tracker sending data away.",
+        "decision": "A pure-PowerShell tool with no dependencies, and everything stays on the machine."
+      },
+      {
+        "need": "A day's commits are spread across many repos.",
+        "decision": "The evening report adds git commits from every project."
+      }
+    ]
   },
   {
     "id": "rudo",
@@ -152,6 +201,7 @@
     "url": "https://github.com/harsh4k/rudo",
     "image": "/images/rudo.webp",
     "summary": "Local AI terminal assistant",
+    "featured": true,
     "role": "Built the agent, its tools and memory",
     "stack": [
       "Gemma 3 (4B)",
@@ -159,7 +209,17 @@
       "RAG"
     ],
     "problem": "A terminal assistant that can act on your machine without a cloud LLM, on an ordinary 16 GB laptop.",
-    "outcome": "Streaming chat, voice in and out and persistent memory, with five tools (shell, files, search, notes, timer), five live system signals and RAG over notes, in an 8,192-token context on 16 GB of RAM."
+    "outcome": "Streaming chat, voice in and out and persistent memory, with five tools (shell, files, search, notes, timer), five live system signals and RAG over notes, in an 8,192-token context on 16 GB of RAM.",
+    "decisions": [
+      {
+        "need": "No cloud LLM.",
+        "decision": "Gemma 3 (4B) runs locally through Ollama."
+      },
+      {
+        "need": "It has to run on an ordinary 16 GB laptop.",
+        "decision": "An 8,192-token context on 16 GB of RAM, with RAG over notes."
+      }
+    ]
   },
   {
     "id": "bunny-os",
@@ -169,6 +229,7 @@
     "url": "https://harsh4k.github.io/Bunny-OS/",
     "image": "/images/bunny-os.webp",
     "summary": "Local voice assistant for Windows and macOS",
+    "featured": true,
     "role": "Built and released the desktop app",
     "stack": [
       "Tauri v2",
@@ -181,7 +242,17 @@
     ],
     "repo": "https://github.com/harsh4k/Bunny-OS",
     "problem": "Most voice assistants send what you say to the cloud. Bunny OS had to run entirely on your own machine and still be safe to let act on it.",
-    "outcome": "Shipped v0.3.4 as a Windows MSI and a macOS DMG. Speech and inference run 100% locally through faster-whisper and Ollama, with no cloud APIs or telemetry, and risky actions wait for on-screen confirmation."
+    "outcome": "Shipped v0.3.4 as a Windows MSI and a macOS DMG. Speech and inference run 100% locally through faster-whisper and Ollama, with no cloud APIs or telemetry, and risky actions wait for on-screen confirmation.",
+    "decisions": [
+      {
+        "need": "Nothing you say should leave your machine.",
+        "decision": "Speech and inference run locally through faster-whisper and Ollama, with no cloud APIs or telemetry."
+      },
+      {
+        "need": "It has to be safe to let it act on your computer.",
+        "decision": "Risky actions wait for on-screen confirmation."
+      }
+    ]
   },
   {
     "id": "getcited",
@@ -191,6 +262,7 @@
     "url": "https://github.com/harsh4k/Getcited",
     "image": "/images/getcited.webp",
     "summary": "AEO & GEO website platform · NamasteDev Hackathon 2026 Top 17 winner",
+    "featured": true,
     "role": "Full-stack developer",
     "stack": [
       "Next.js",
@@ -200,7 +272,13 @@
       "DeepGaze"
     ],
     "problem": "AI assistants now answer questions themselves, so a site has to be easy for them to read and cite. Site owners had no way to tell how likely ChatGPT, Gemini, Claude, Perplexity or Copilot were to cite them.",
-    "outcome": "A crawler and audit pipeline that returns two scores and a prioritised fix list across five layers: metadata, schema, HTML, crawlability and structured data, plus CLIP and DeepGaze saliency. A Top 17 winner at NamasteDev Hackathon 2026."
+    "outcome": "A crawler and audit pipeline that returns two scores and a prioritised fix list across five layers: metadata, schema, HTML, crawlability and structured data, plus CLIP and DeepGaze saliency. A Top 17 winner at NamasteDev Hackathon 2026.",
+    "decisions": [
+      {
+        "need": "Site owners couldn't tell how likely AI assistants were to cite them.",
+        "decision": "A crawler and audit pipeline that returns two scores and a prioritised fix list."
+      }
+    ]
   },
   {
     "id": "ugly-heirloom-gothic",
