@@ -1,7 +1,7 @@
 ---
 /**
- * A page per project: what it is, the live and source links, and the
- * case-study lines (role, stack, problem, outcome) from
+ * A page per project: what it is, the live and source links, the screenshot
+ * first, then the case-study lines (role, stack, result, problem, decisions) from
  * src/content/projects.json, each shown only when it is filled in. A light page of its own, without the home page's
  * engine, in the site's red and ink.
  */
@@ -34,10 +34,12 @@ const key = `#${project.code}-${String(index + 1).padStart(4, "0")}/${total}`;
 const host = new URL(project.url).host.replace(/^www\./, "");
 const onGithub = host === "github.com";
 const number = String(index + 1).padStart(2, "0");
+// The result comes before the problem: what it is first, then how it got there.
 const story = [
-  { heading: project.label ? "The idea" : "The problem", text: project.problem },
   { heading: project.label ? "Highlights" : "The result", text: project.outcome },
+  { heading: project.label ? "The idea" : "The problem", text: project.problem },
 ].filter((part): part is { heading: string; text: string } => Boolean(part.text));
+const decisions = project.decisions ?? [];
 const caseStudy = story.length > 0;
 ---
 
@@ -87,6 +89,19 @@ const caseStudy = story.length > 0;
         </p>
       </header>
 
+      <figure class="shot">
+        <div class="shot__bar" aria-hidden="true">
+          <span class="shot__dots">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span class="shot__host">{onGithub ? project.title : host}</span>
+        </div>
+        <img src={project.image} alt={`${project.title}, home page`} width="1082" height="636" decoding="async" />
+        {project.credit && <figcaption class="shot__credit">{project.credit}</figcaption>}
+      </figure>
+
       {(project.role || project.stack) && (
         <dl class="meta">
           {project.role && (
@@ -110,19 +125,6 @@ const caseStudy = story.length > 0;
         </dl>
       )}
 
-      <figure class="shot">
-        <div class="shot__bar" aria-hidden="true">
-          <span class="shot__dots">
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-          <span class="shot__host">{onGithub ? project.title : host}</span>
-        </div>
-        <img src={project.image} alt={`${project.title}, home page`} width="1082" height="636" decoding="async" />
-        {project.credit && <figcaption class="shot__credit">{project.credit}</figcaption>}
-      </figure>
-
       {story.length > 0 && (
         <section class="story" aria-label="Case study">
           {story.map((part, i) => (
@@ -134,6 +136,28 @@ const caseStudy = story.length > 0;
               <p>{part.text}</p>
             </article>
           ))}
+          {decisions.length > 0 && (
+            <article class="story__row">
+              <h2>
+                <span>{String(story.length + 1).padStart(2, "0")}</span>
+                How I solved it
+              </h2>
+              <ol class="decisions">
+                {decisions.map((item) => (
+                  <li>
+                    <p class="decisions__need">
+                      <span>Needed</span>
+                      {item.need}
+                    </p>
+                    <p class="decisions__decision">
+                      <span>So</span>
+                      {item.decision}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          )}
         </section>
       )}
     </main>
@@ -446,6 +470,37 @@ const caseStudy = story.length > 0;
     .shot__dots {
       display: none;
     }
+  }
+
+  .decisions {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 58ch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .decisions li {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--ink);
+  }
+
+  .story .decisions p {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .decisions__need {
+    opacity: 0.8;
+  }
+
+  .decisions span {
+    font: 700 11px/1.4 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
   .pager {

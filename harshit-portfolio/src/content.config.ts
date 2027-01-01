@@ -26,11 +26,24 @@ const projects = defineCollection({
     url: httpsUrl,
     image: publicImage,
     summary: z.string().trim().min(1).max(120).optional(),
+    /** Shown in the Work section's scroll scene ("Selected work"). The rest are listed under it as "More work". */
+    featured: z.boolean().optional(),
     /** Optional case-study lines for the project's own page (src/pages/work/[id].astro); each shows only when set. */
     role: z.string().trim().min(1).max(120).optional(),
     stack: z.array(z.string().trim().min(1).max(30)).max(12).optional(),
     problem: z.string().trim().min(1).max(600).optional(),
     outcome: z.string().trim().min(1).max(600).optional(),
+    /** What the project had to do, and the decision each need led to. Only facts the project's own site, README or resume back up. */
+    decisions: z
+      .array(
+        z.object({
+          need: z.string().trim().min(1).max(200),
+          decision: z.string().trim().min(1).max(240),
+        }),
+      )
+      .min(1)
+      .max(4)
+      .optional(),
     /** Shown in place of "Case study" on the project's page, e.g. "Concept / template". Its problem and outcome then read as "The idea" and "Highlights". */
     label: z.string().trim().min(1).max(30).optional(),
     /** A credit line under the screenshot, e.g. where the site's photographs come from. */

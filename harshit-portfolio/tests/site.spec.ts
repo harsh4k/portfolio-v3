@@ -74,10 +74,12 @@ test.describe("page contract", () => {
     expect(unsafe).toEqual([]);
   });
 
-  test("lists all eleven projects, each with a screenshot", async ({ page }) => {
+  test("shows the selected work with screenshots and lists the rest under it", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#work a-work")).toHaveCount(13);
-    await expect(page.locator("#work a-work img")).toHaveCount(13);
+    await expect(page.locator("#work a-work")).toHaveCount(8);
+    await expect(page.locator("#work a-work img")).toHaveCount(8);
+    await expect(page.locator(".work-more h3")).toHaveText("More work");
+    await expect(page.locator(".work-more li")).toHaveCount(5);
   });
 
   test("the CSP header never allows inline scripts", () => {
@@ -265,7 +267,8 @@ test.describe("layout and accessibility", () => {
     await page.goto("/");
     await expect(page.locator("h1")).toContainText("Developer");
     await expect(page.locator("#about h2").first()).toHaveText("About");
-    await expect(page.locator("#work a-work")).toHaveCount(13);
+    await expect(page.locator("#work a-work")).toHaveCount(8);
+    await expect(page.locator(".work-more li")).toHaveCount(5);
     await expect(page.locator("#contact a[href^='mailto:']")).toContainText("harshitsinhchauhan250@gmail.com");
     await context.close();
   });
@@ -963,15 +966,28 @@ test.describe("project pages", () => {
     id: string;
     title: string;
     url: string;
+    featured?: boolean;
   }[];
 
-  test("the work cards and the keyboard list open each project's page", async ({ page }) => {
+  test("the work cards, the keyboard list and More work open each project's page", async ({ page }) => {
     await page.goto("/");
-    const pages = projects.map((project) => `/work/${project.id}/`).sort();
-    for (const selector of [".js-work a", ".work-keys a"]) {
+    const pageOf = (project: { id: string }) => `/work/${project.id}/`;
+    const selected = projects
+      .filter((project) => project.featured)
+      .map(pageOf)
+      .sort();
+    const rest = projects
+      .filter((project) => !project.featured)
+      .map(pageOf)
+      .sort();
+    for (const [selector, expected] of [
+      [".js-work a", selected],
+      [".work-keys a", selected],
+      [".work-more a", rest],
+    ] as const) {
       const links = page.locator(selector);
       const hrefs = await links.evaluateAll((all) => all.map((a) => a.getAttribute("href") ?? ""));
-      expect(hrefs.sort()).toEqual(pages);
+      expect(hrefs.sort()).toEqual(expected);
       await expect(links.and(page.locator("[target]"))).toHaveCount(0);
     }
   });
@@ -987,18 +1003,25 @@ test.describe("project pages", () => {
     }
   });
 
-  test("a written-up project shows its role, stack, problem, result and source link", async ({ page }) => {
+  test("a written-up project shows its screenshot first, then role, stack, result, problem, decisions and source link", async ({
+    page,
+  }) => {
     await page.goto("/work/attendo/");
+    const order = await page
+      .locator("main > *")
+      .evaluateAll((els) => els.map((el) => el.classList[0] ?? el.tagName.toLowerCase()));
+    expect(order).toEqual(["intro", "shot", "meta", "story"]);
     await expect(page.locator(".meta dt")).toHaveText(["Role", "Stack"]);
     await expect(page.locator(".stack li").first()).toBeVisible();
-    await expect(page.locator(".story h2")).toHaveText([/The problem/, /The result/]);
+    await expect(page.locator(".story h2")).toHaveText([/The result/, /The problem/, /How I solved it/]);
+    await expect(page.locator(".decisions li").first()).toContainText("Needed");
     await expect(page.locator('a[href="https://github.com/harsh4k/attendov1"]')).toHaveCount(1);
   });
 
   test("a concept project is labelled as one, with its idea, highlights and photo credit", async ({ page }) => {
     await page.goto("/work/ugly-heirloom-gothic/");
     await expect(page.locator(".eyebrow")).toContainText("Concept / template");
-    await expect(page.locator(".story h2")).toHaveText([/The idea/, /Highlights/]);
+    await expect(page.locator(".story h2")).toHaveText([/Highlights/, /The idea/]);
     await expect(page.locator(".shot__credit")).toHaveText("Photographs from Smithsonian Open Access, public domain.");
     await expect(page.locator('a[href*="github.com/harsh4k"]')).toHaveCount(0);
     const live = page.locator('a[href="https://ugly-heirloom-gothic.vercel.app/"]');
@@ -1011,7 +1034,7 @@ test.describe("project pages", () => {
       await expect(page.locator(".eyebrow")).toContainText(/Project|Case study|Concept \/ template/);
       // Blocks render only for the fields a project sets, and never without text.
       const empty = await page
-        .locator(".meta dd, .story p")
+        .locator(".meta dd, .story p, .decisions li")
         .evaluateAll((els) => els.filter((el) => !el.textContent?.trim()).length);
       expect(empty, project.id).toBe(0);
     }

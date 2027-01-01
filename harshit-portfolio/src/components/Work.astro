@@ -1,7 +1,11 @@
 ---
 import { getOrdered } from "../data/collections";
 
-const projects = await getOrdered("projects");
+const all = await getOrdered("projects");
+// The scroll scene shows the selected work; everything else is listed under it.
+const featured = all.filter(({ data }) => data.featured);
+const projects = featured.length > 0 ? featured : all;
+const more = all.filter((project) => !projects.includes(project));
 const total = projects.length;
 ---
 
@@ -60,8 +64,25 @@ const total = projects.length;
   </div>
 </section>
 <!-- Outside the section so its stacking order can't hide the bar. The cards are skipped by the keyboard until scrolled into view; this list is always tabbable. -->
-<nav class="work-keys" aria-label="Projects">
+<nav class="work-keys" aria-label="Selected work">
   {projects.map(({ id, data }) => (
     <a href={`/work/${id}/`} set:text={data.title} />
   ))}
 </nav>
+{more.length > 0 && (
+  <nav class="work-more" aria-labelledby="work-more-title">
+    <h3 id="work-more-title" class="work-more__title">
+      More work
+    </h3>
+    <ul class="work-more__list">
+      {more.map(({ id, data }) => (
+        <li>
+          <a href={`/work/${id}/`}>
+            <span class="work-more__name" set:text={data.title} />
+            {data.summary && <span class="work-more__summary" set:text={data.summary} />}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

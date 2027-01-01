@@ -236,6 +236,68 @@ html {
 }
 
 /*
+  "More work": the projects outside the Work section's scroll scene, as a
+  plain list under it. Drawn in the theme's own two colours so it follows the
+  contrast switch.
+*/
+.work-more {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+  background: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.work-more__title {
+  margin: 0 0 1.25rem;
+  font: 700 12px/1.4 var(--font-family-fraktion);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.work-more__list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid currentcolor;
+  list-style: none;
+}
+
+.work-more__list li {
+  border-bottom: 1px solid currentcolor;
+}
+
+.work-more__list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.35rem 1.5rem;
+  align-items: center;
+  padding: 1rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.work-more__name {
+  font: 700 clamp(1.5rem, 3.2vw, 2.5rem) / 0.95 var(--font-family-bigger);
+  text-transform: uppercase;
+}
+
+.work-more__summary {
+  font: 400 14px/1.45 var(--font-family-fraktion);
+}
+
+.work-more__list a:hover,
+.work-more__list a:focus-visible {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .work-more__list a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
   The second theme (the design's contrast button): dark green instead of the
   original off-white. The design paints with these four variables, so most of
   the page follows them; the rules below cover what it hardcodes.
